@@ -1,0 +1,566 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vortex Studio | للتصميم والبرمجة</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+    <style>
+        /* --- إعدادات أساسية ومتغيرات الألوان --- */
+        :root {
+            /* الألوان الأساسية للوضع الداكن (الافتراضي) */
+            --primary-brand-color: #00e676; /* أخضر نيون - لون العلامة التجارية */
+            --secondary-brand-color: #00c853; /* أخضر أغمق قليلاً */
+            --dark-background: #1a1a2e;       /* خلفية داكنة عميقة */
+            --dark-surface: #16213e;          /* أسطح البطاقات والعناصر */
+            --dark-text: #e0e0e0;             /* نص فاتح على خلفية داكنة */
+            --dark-heading: #ffffff;          /* عناوين بيضاء */
+            --dark-navbar-bg: rgba(26, 33, 46, 0.8); /* خلفية النافبار شفافة */
+            --dark-shadow: rgba(0, 230, 118, 0.4); /* ظل بلون العلامة التجارية */
+        }
+
+        /* متغيرات الألوان عند تفعيل الوضع الفاتح */
+        .light-mode {
+            --primary-brand-color: #00c853;     /* أخضر أغمق قليلاً للوضع الفاتح */
+            --secondary-brand-color: #00a044;   /* أخضر أعمق */
+            --dark-background: #f0f2f5;         /* خلفية فاتحة ناعمة */
+            --dark-surface: #ffffff;            /* أسطح بيضاء نظيفة */
+            --dark-text: #333333;               /* نص داكن على خلفية فاتحة */
+            --dark-heading: #1a1a2e;            /* عناوين داكنة */
+            --dark-navbar-bg: rgba(255, 255, 255, 0.9); /* خلفية نافبار بيضاء شفافة */
+            --dark-shadow: rgba(0, 200, 83, 0.2); /* ظل بلون العلامة التجارية */
+        }
+
+        /* إعادة تسمية المتغيرات لسهولة الاستخدام */
+        body {
+            --bg-color: var(--dark-background);
+            --surface-color: var(--dark-surface);
+            --text-color: var(--dark-text);
+            --heading-color: var(--dark-heading);
+            --navbar-bg: var(--dark-navbar-bg);
+            --shadow-color: var(--dark-shadow);
+        }
+
+        /* انتقال الألوان بين الوضعين */
+        body, .navbar, .service-card, #services, #contact {
+            transition: background-color 0.4s ease, color 0.4s ease, border-color 0.4s ease;
+        }
+        h1, h2, h3, .navbar a, .theme-toggle-btn {
+            transition: color 0.4s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.7; /* زيادة سطر للراحة */
+        }
+
+        .container {
+            max-width: 1200px; /* زيادة عرض المحتوى قليلاً */
+            margin: auto;
+            padding: 0 25px;
+        }
+
+        h1, h2, h3 {
+            color: var(--heading-color);
+            margin-bottom: 25px;
+            font-weight: 700;
+        }
+        
+        section {
+            padding: 100px 0; /* زيادة المسافات حول الأقسام */
+        }
+
+        /* --- قسم الهيدر والنافبار --- */
+        .navbar {
+            background-color: var(--navbar-bg);
+            backdrop-filter: blur(10px);
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1); /* ظل خفيف */
+        }
+
+        .navbar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar .logo {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary-brand-color);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+        .navbar .logo i {
+            margin-left: 10px;
+            font-size: 1.8rem;
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+        }
+
+        .navbar .nav-links {
+            list-style: none;
+            display: flex;
+            margin-left: 20px; /* مسافة بين الروابط والزر */
+        }
+
+        .navbar .nav-links li {
+            margin-right: 30px;
+        }
+
+        .navbar .nav-links a {
+            color: var(--heading-color);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.05rem;
+            position: relative;
+        }
+
+        .navbar .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 3px;
+            background-color: var(--primary-brand-color);
+            bottom: -8px;
+            right: 0; /* لتظهر من اليمين لليسار في RTL */
+            transition: width 0.3s ease;
+        }
+
+        .navbar .nav-links a:hover::after {
+            width: 100%;
+            left: 0;
+        }
+        .navbar .nav-links a:hover {
+            color: var(--primary-brand-color);
+        }
+
+        /* زر تبديل الوضع */
+        .theme-toggle-btn {
+            background: none;
+            border: none;
+            color: var(--heading-color);
+            cursor: pointer;
+            font-size: 1.6rem;
+            margin-right: 0; /* إزالة الهامش الأيمن */
+            transition: transform 0.3s ease, color 0.3s ease;
+            outline: none;
+        }
+        .theme-toggle-btn:hover {
+            transform: scale(1.1);
+            color: var(--primary-brand-color);
+        }
+
+        /* --- قسم البداية (الهيرو) --- */
+        #hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            /* خلفية متدرجة حديثة + صورة بنمط شبكي خفيف */
+            background: 
+                linear-gradient(135deg, var(--dark-background) 0%, var(--dark-surface) 100%),
+                url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxnIGZpbGw9IiM5QzlBOUEiIGZpbGwtb3BhY2l0eT0iMC4xMiI+PHBhdGggZD0iTTM2IDM0bC02LTZsNi02IDYgNi02IDZ6TTQ4IDEybC02LTYgNi02IDYgNi02IDZ6TTEyIDQ4bC02LTYgNi02IDYgNi02IDZ6TTI0IDBjLTkuOTE1IDAtMTggOC4wODUtMTggMThzOC4wODUgMTggMTggMTggMTgtOC4wODUgMTgtMTggOC4wODUtMTggMTgtMTh6TTI0IDMyYy0yLjIwOSAwLTQgMS43OTEtNCA0czEuNzkxIDQgNCA0IDQtMS43OTEgNC00LTMxLjQxNSA4LjA4NS0xOC0xOHM4LjA4NS0xOCAxOC0xOCAxOC04LjA4NSAxOC0xOC04LjA4NS0xOC0xOC0xOHoiLz48L2c+PC9nPjwvc3ZnPg==');
+            background-size: cover, 30px 30px;
+            background-blend-mode: overlay; /* لمزج النمط مع التدرج */
+            /* استبدل الصورة أعلاه إذا كنت تريد صورة خلفية حقيقية */
+        }
+
+        .light-mode #hero {
+            background: 
+                linear-gradient(135deg, var(--dark-background) 0%, var(--dark-surface) 100%),
+                url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxnIGZpbGwtb3BhY2l0eT0iMC4xMiIgZmlsbD0iIzMzMzMzMyI+PHBhdGggZD0iTTM2IDM0bC02LTZsNi02IDYgNi02IDZ6TTQ4IDEybC02LTYgNi02IDYgNi02IDZ6TTEyIDQ4bC02LTYgNi02IDYgNi02IDZ6TTI0IDBjLTkuOTE1IDAtMTggOC4wODUtMTggMThzOC4wODUgMTggMTggMTggMTgtOC4wODUgMTgtMTggOC4wODUtMTggMTgtMTh6TTI0IDMyYy0yLjIwOSAwLTQgMS43OTEtNCA0czEuNzkxIDQgNCA0IDQtMS43OTEgNC00LTMxLjQxNSA4LjA4NS0xOC0xOHM4LjA4NS0xOCAxOC0xOCAxOC04LjA4NSAxOC0xOC04LjA4NS0xOC0xOC0xOHoiLz48L2c+PC9nPjwvc3ZnPg==');
+            background-size: cover, 30px 30px;
+            background-blend-mode: overlay;
+        }
+
+
+        .hero-content h1 {
+            font-size: 4rem; /* حجم أكبر للعناوين الرئيسية */
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .hero-content h1 span {
+            color: var(--primary-brand-color);
+        }
+
+        .hero-content p {
+            font-size: 1.3rem; /* نص أكبر قليلاً */
+            max-width: 700px;
+            margin: 0 auto 2.5rem auto;
+            color: var(--text-color);
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(45deg, var(--primary-brand-color), var(--secondary-brand-color));
+            color: #fff;
+            padding: 15px 35px;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px var(--shadow-color);
+        }
+
+        /* --- العناوين الفرعية للأقسام --- */
+        .section-title {
+            text-align: center;
+            font-size: 3rem;
+            margin-bottom: 70px;
+            position: relative;
+        }
+        .section-title::after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 4px;
+            background-color: var(--primary-brand-color);
+            bottom: -15px;
+            right: 50%;
+            transform: translateX(50%);
+            border-radius: 2px;
+        }
+
+        /* --- قسم الخدمات --- */
+        #services {
+            background-color: var(--bg-color);
+        }
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 35px;
+        }
+
+        .service-card {
+            background-color: var(--surface-color);
+            padding: 45px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            transition: transform 0.4s ease, box-shadow 0.4s ease, background-color 0.4s ease;
+            border: 1px solid transparent;
+        }
+        .light-mode .service-card {
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        .service-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 15px 40px var(--shadow-color);
+            border-color: var(--primary-brand-color);
+        }
+
+        .service-card .icon {
+            font-size: 3.5rem;
+            color: var(--primary-brand-color);
+            margin-bottom: 25px;
+            transition: color 0.3s ease;
+        }
+        
+        .service-card h3 {
+             font-size: 1.8rem;
+             color: var(--heading-color);
+             margin-bottom: 15px;
+        }
+        .service-card p {
+            font-size: 1.1rem;
+            color: var(--text-color);
+        }
+
+
+        /* --- قسم معرض الأعمال --- */
+        #portfolio {
+            background-color: var(--secondary-bg-color); /* يمكن استخدام لون مختلف أو نفس لون الخلفية */
+        }
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+        
+        .portfolio-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 12px;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .portfolio-item img {
+            width: 100%;
+            height: 280px; /* ارتفاع ثابت لصور المشاريع */
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+
+        .portfolio-item:hover img {
+            transform: scale(1.05); /* تكبير أقل لتأثير أكثر احترافية */
+        }
+
+        .portfolio-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 230, 118, 0.9); /* استخدام لون العلامة التجارية */
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .portfolio-item:hover .portfolio-overlay {
+            opacity: 1;
+        }
+        .portfolio-overlay h3 {
+            color: #fff; 
+            margin-bottom: 8px;
+            font-size: 1.7rem;
+        }
+        .portfolio-overlay p {
+            font-size: 1.1rem;
+            color: #e0e0e0;
+        }
+
+        /* --- قسم التواصل --- */
+        #contact {
+             background-color: var(--bg-color);
+             text-align: center;
+        }
+
+        #contact p {
+            max-width: 600px;
+            margin: 0 auto 40px auto;
+            font-size: 1.2rem;
+            color: var(--text-color);
+        }
+
+        /* --- الفوتر --- */
+        footer {
+            background-color: var(--dark-surface);
+            text-align: center;
+            padding: 30px 0;
+            border-top: 1px solid var(--surface-color);
+            font-size: 0.95rem;
+            color: var(--text-color);
+        }
+
+        /* --- حركات الأنيميشن عند التمرير --- */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        .fade-in.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- التصميم المتجاوب للموبايل --- */
+        @media (max-width: 992px) {
+            .navbar .nav-links {
+                display: none; /* إخفاء الروابط في الشاشات الصغيرة لجعل المساحة للزر */
+            }
+            .hero-content h1 {
+                font-size: 3rem;
+            }
+            .section-title {
+                font-size: 2.2rem;
+            }
+            .service-card {
+                padding: 30px;
+            }
+            .portfolio-item img {
+                height: 250px;
+            }
+        }
+        @media (max-width: 576px) {
+            .navbar .logo {
+                font-size: 1.5rem;
+            }
+            .navbar .logo i {
+                font-size: 1.4rem;
+            }
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+            .hero-content p {
+                font-size: 1rem;
+            }
+            .cta-button {
+                padding: 10px 25px;
+                font-size: 1rem;
+            }
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav class="navbar">
+            <div class="container">
+                <a href="#hero" class="logo"><i class="fas fa-magic"></i> Vortex Studio</a>
+                <div class="nav-menu">
+                    <ul class="nav-links">
+                        <li><a href="#hero">الرئيسية</a></li>
+                        <li><a href="#services">خدماتنا</a></li>
+                        <li><a href="#portfolio">أعمالنا</a></li>
+                        <li><a href="#contact">تواصل معنا</a></li>
+                    </ul>
+                    <button id="theme-toggle-btn" class="theme-toggle-btn" aria-label="Toggle dark/light theme">
+                        <i class="fas fa-sun"></i> 
+                    </button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section id="hero">
+            <div class="hero-content fade-in">
+                <h1>نحول أفكارك إلى واقع <span>رقمي مذهل</span></h1>
+                <p>في Vortex Studio، نجمع بين الإبداع الفني والدقة التقنية لنقدم لك أفضل خدمات التصميم الجرافيكي وتطوير الويب والتطبيقات.</p>
+                <a href="#contact" class="cta-button">ابدأ مشروعك معنا الآن</a>
+            </div>
+        </section>
+
+        <section id="services">
+            <div class="container">
+                <h2 class="section-title fade-in">خدماتنا</h2>
+                <div class="services-grid">
+                    <div class="service-card fade-in">
+                        <div class="icon"><i class="fas fa-palette"></i></div>
+                        <h3>تصميم الجرافيك والهوية البصرية</h3>
+                        <p>نصمم شعارات وهوية بصرية متكاملة، مواد تسويقية جذابة، وتصميمات سوشيال ميديا مبتكرة تعكس علامتك التجارية بامتياز.</p>
+                    </div>
+                    <div class="service-card fade-in">
+                        <div class="icon"><i class="fas fa-mobile-alt"></i></div>
+                        <h3>برمجة تطبيقات الجوال</h3>
+                        <p>نطور تطبيقات جوال (أندرويد و iOS) عالية الأداء، سهلة الاستخدام، ومصممة خصيصًا لتلبية احتياجات عملك وتحقيق أهدافك.</p>
+                    </div>
+                    <div class="service-card fade-in">
+                        <div class="icon"><i class="fas fa-laptop-code"></i></div>
+                        <h3>تصميم وتطوير المواقع الإلكترونية</h3>
+                        <p>نقدم حلول ويب متكاملة، من تصميم واجهات المستخدم الجذابة إلى برمجة الواجهة الخلفية القوية لموقعك.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact">
+            <div class="container fade-in">
+                <h2 class="section-title">هل لديك فكرة مشروع؟</h2>
+                <p>نحن متحمسون لسماعها! تواصل معنا اليوم ودعنا نساعدك في تحويل فكرتك إلى حقيقة ناجحة تلهم الجمهور.</p>
+                <a href="mailto:contact@vortexstudio.com" class="cta-button">تواصل معنا عبر الإيميل</a>
+                </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Vortex Studio. جميع الحقوق محفوظة.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // --- كود تفعيل الأنيميشن عند التمرير ---
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                    }
+                });
+            }, {
+                threshold: 0.1 // تظهر الأنيميشن عند ظهور 10% من العنصر
+            });
+
+            const elementsToAnimate = document.querySelectorAll('.fade-in');
+            elementsToAnimate.forEach(el => {
+                observer.observe(el);
+            });
+
+            // --- كود تبديل الوضع الفاتح والداكن ---
+            const themeToggleBtn = document.getElementById('theme-toggle-btn');
+            const body = document.body;
+            const sunIcon = '<i class="fas fa-sun"></i>';
+            const moonIcon = '<i class="fas fa-moon"></i>';
+
+            // دالة لتطبيق الوضع وتغيير الأيقونة
+            const applyTheme = (theme) => {
+                if (theme === 'light') {
+                    body.classList.add('light-mode');
+                    themeToggleBtn.innerHTML = moonIcon; // عرض أيقونة القمر للتبديل للوضع الداكن
+                    localStorage.setItem('theme', 'light');
+                } else {
+                    body.classList.remove('light-mode');
+                    themeToggleBtn.innerHTML = sunIcon; // عرض أيقونة الشمس للتبديل للوضع الفاتح
+                    localStorage.setItem('theme', 'dark');
+                }
+            };
+
+            // عند تحميل الصفحة، تحقق من وجود وضع محفوظ
+            // إذا لم يوجد، استخدم الوضع الداكن كافتراضي
+            const savedTheme = localStorage.getItem('theme') || 'dark';
+            applyTheme(savedTheme);
+
+            // عند الضغط على الزر
+            themeToggleBtn.addEventListener('click', () => {
+                // عكس الوضع الحالي
+                if (body.classList.contains('light-mode')) {
+                    applyTheme('dark');
+                } else {
+                    applyTheme('light');
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
